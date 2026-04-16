@@ -52,13 +52,19 @@
       <section class="result-panel">
         <div class="result-header">
           <h2>Resultados</h2>
-          <button id="clear-btn" type="button" class="secondary">Limpiar</button>
+          <div class="result-actions">
+            <button id="download-all-btn" type="button" class="secondary" disabled>
+              Descargar todo (.zip)
+            </button>
+            <button id="clear-btn" type="button" class="secondary">Limpiar</button>
+          </div>
         </div>
         <div id="qr-grid" class="qr-grid" aria-live="polite"></div>
       </section>
     </main>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="./script.js"></script>
   </body>
 </html>
