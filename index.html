@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Generador de Codigos QR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-shape bg-shape-a" aria-hidden="true"></div>
+    <div class="bg-shape bg-shape-b" aria-hidden="true"></div>
+
+    <main class="app">
+      <section class="panel">
+        <h1>Generador de Codigos QR</h1>
+        <p>
+          Ingresa un enlace y crea varios codigos QR del mismo destino en un clic.
+        </p>
+
+        <form id="qr-form" class="form" novalidate>
+          <label for="link-input">Enlace</label>
+          <input
+            id="link-input"
+            name="link"
+            type="url"
+            placeholder="https://ejemplo.com"
+            required
+          />
+
+          <label for="amount-input">Cantidad de codigos</label>
+          <input
+            id="amount-input"
+            name="amount"
+            type="number"
+            min="1"
+            max="20"
+            value="4"
+            required
+          />
+
+          <button type="submit">Generar QR</button>
+          <p id="error" class="error" role="alert"></p>
+        </form>
+      </section>
+
+      <section class="result-panel">
+        <div class="result-header">
+          <h2>Resultados</h2>
+          <button id="clear-btn" type="button" class="secondary">Limpiar</button>
+        </div>
+        <div id="qr-grid" class="qr-grid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
